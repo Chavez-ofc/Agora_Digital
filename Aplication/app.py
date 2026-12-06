@@ -17,11 +17,8 @@ KEY_REFRESH_TOKEN = "agora_digital.refresh_token"
 
 def retry_call(fn, attempts=5, delay=1.5):
     """Executa fn() e tenta de novo se o Supabase responder 'JWT issued at future'.
-
-    Esse erro (PGRST303) acontece quando o token recém-emitido no login tem um
-    horário de emissão (iat) alguns instantes à frente do relógio do PostgREST.
-    Costuma sumir sozinho em poucos segundos, então esperamos e repetimos.
-    Roda dentro de asy.to_thread, por isso time.sleep não trava a interface.
+    Esse erro acontece quando o token recém-emitido no login tem um
+    horário de emissão pouco à frente do relógio do PostgREST.
     """
     for i in range(attempts):
         try:
@@ -402,6 +399,12 @@ async def main(page: ft.Page):
                         ]
                     ),
                 ),
+                ft.ListTile(
+                    leading= ft.Icon(ft.Icons.LINK),
+                    title = ft.Text("Abrir site"),
+                    action= ft.OpenUrl("https://chavez-ofc.github.io/Agora_Digital/",target=ft.UrlTarget.BLANK)
+                    
+                ),
                 ft.Divider(),
                 ft.ListTile(
                     leading=ft.Icon(ft.Icons.LOGOUT),
@@ -453,10 +456,19 @@ async def main(page: ft.Page):
                      }
                      }
                 )
+
+                register_user.value = ""
+                register_email.value = ""
+                register_password.value = "" 
+                confirm_password.value =  ""
+                register_message.color = "GREEN"
+                register_message.value = "Verifique seu email e finalize o cadastro."
+                
                 print(f"Cadastro realizado com sucesso! Metadados: {response.user.user_metadata}")
-                await page.push_route("/login")
+                
             except Exception as ex:
                 print(f"Erro ao cadastrar: {ex}")
+                register_message.color = "RED"
                 register_message.value = "Não foi possível cadastrar. Tente novamente."
                 page.update()
 
