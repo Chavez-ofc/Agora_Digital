@@ -208,6 +208,7 @@
     }
 
     .tab-label svg {
+      flex-shrink: 0;
       width: 18px;
       height: 18px;
       stroke: currentColor;
@@ -217,7 +218,8 @@
     /* Estado Ativo das Abas via Seletores CSS :checked */
     #tab-inicio:checked ~ .tabs-nav label[for="tab-inicio"],
     #tab-tutorial:checked ~ .tabs-nav label[for="tab-tutorial"],
-    #tab-download:checked ~ .tabs-nav label[for="tab-download"] {
+    #tab-download:checked ~ .tabs-nav label[for="tab-download"],
+    #tab-dados:checked ~ .tabs-nav label[for="tab-dados"] {
       background: linear-gradient(135deg, #181818 0%, #26221a 100%);
       color: #f3d796;
       border-color: #c5a059;
@@ -232,7 +234,8 @@
 
     #tab-inicio:checked ~ .panels-wrapper #panel-inicio,
     #tab-tutorial:checked ~ .panels-wrapper #panel-tutorial,
-    #tab-download:checked ~ .panels-wrapper #panel-download {
+    #tab-download:checked ~ .panels-wrapper #panel-download,
+    #tab-dados:checked ~ .panels-wrapper #panel-dados {
       display: block;
     }
 
@@ -568,6 +571,72 @@
     }
 
     /* ==========================================================================
+       ABA DADOS OFICIAIS (SIMULAÇÃO) — STATUS E TABELA
+       ========================================================================== */
+    .data-status {
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(197, 160, 89, 0.11);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .data-status.is-error {
+      background-color: #fdecea;
+      border-color: rgba(179, 38, 30, 0.35);
+      color: #b3261e;
+    }
+
+    .data-status[hidden],
+    .data-table-wrap[hidden] {
+      display: none;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 20px rgba(20, 20, 20, 0.04);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .data-table th {
+      background-color: #1f1c16;
+      color: #f3d796;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      color: var(--text-secondary);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    /* ==========================================================================
        RODAPÉ
        ========================================================================== */
     .footer {
@@ -657,6 +726,7 @@
     <input type="radio" name="agora-tabs" id="tab-inicio" class="tab-radio" checked />
     <input type="radio" name="agora-tabs" id="tab-tutorial" class="tab-radio" />
     <input type="radio" name="agora-tabs" id="tab-download" class="tab-radio" />
+    <input type="radio" name="agora-tabs" id="tab-dados" class="tab-radio" />
 
     <!-- Barra de Seleção das Abas -->
     <nav class="tabs-nav" aria-label="Navegação principal">
@@ -683,6 +753,15 @@
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
         Download
+      </label>
+
+      <label for="tab-dados" class="tab-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        Dados Oficiais (simulação)
       </label>
     </nav>
 
@@ -763,7 +842,7 @@
 	  <p style="color: var(--text-secondary); font-size: 0.98rem;">
 	A existência deste aplicativo é um incentivo para que os movimentos realizados pela prefeitura tornem-se mais assertivos e promovam uma melhora na qualidade de vida da população através de uma maior responsabilidade gerencial. Também, é esperado que o usuário do Ágora Digital seja estimulado a cumprir com seus deveres de cidadão, garantindo, consequentemente, que seus direitos existam para além do papel. </p>
 	  <p style="color: var(--text-secondary); font-size: 0.98rem;">
-	Este é um trabalho acadêmico, de autoria de <strong/>Pedro Henrique Bielsa Bueno</strong>, aluno do curso de <strong/>Engenharia Física</strong>, para a disciplina de <strong/>Projeto Integrado</strong> da <strong/>EEL-USP</strong>, ministrada pela profa. Dra. <strong/>Kátia Cristiane Gandolpho Candioto.</strong>
+	Este é um trabalho acadêmico, de autoria de <strong/>Pedro Henrique Bielsa Bueno</strong>, aluno do curso de <strong/>Engenharia Física</strong>, para a disciplina de <strong/>Projeto Integrado</strong> da <strong/>EEL-USP</strong>, ministrada pela profa. Dra. <strong/>Kátia Gandolpho Candioto.</strong>
 	  </p>
 
 
@@ -887,6 +966,25 @@
         </div>
       </section>
 
+      <!-- ====================================================================
+           ABA 4: DADOS OFICIAIS (SIMULAÇÃO)
+           ==================================================================== -->
+      <section id="panel-dados" class="tab-panel" aria-labelledby="tab-dados">
+        <div class="card">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Simulação
+          </div>
+          <h2 class="section-title">Dados Oficiais (simulação)</h2>
+          <p class="section-desc" style="margin-left: 0; text-align: left;">
+            Registros simulados de dados oficiais, atualizados automaticamente.
+          </p>
+
+          <div id="dados-status" class="data-status" role="status" aria-live="polite">Carregando dados...</div>
+          <div id="dados-tabela" class="data-table-wrap" hidden></div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -897,5 +995,140 @@
     <p>&copy; 2026 <span>Ágora Digital</span>. Todos os direitos reservados.</p>
   </footer>
 
+  <!-- Biblioteca oficial do Supabase via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ==========================================================================
+    // ABA "DADOS OFICIAIS (SIMULAÇÃO)" — leitura da tabela no Supabase
+    // ==========================================================================
+    const SUPABASE_URL = 'https://xdmqojzrjnicaoxxnmdf.supabase.co';
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkbXFvanpyam5pY2FveHhubWRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2ODYzMTcsImV4cCI6MjEwMzI2MjMxN30.RwC39eVuaAVaWmtVEIbdzTcrdHr7Y5-KGTcAvaReUqo";
+    const NOME_DA_TABELA = 'oficial_data_simulation';
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const statusDiv = document.getElementById('dados-status');
+    const container = document.getElementById('dados-tabela');
+
+    function mostrarStatus(texto, erro = false) {
+      statusDiv.hidden = false;
+      statusDiv.classList.toggle('is-error', erro);
+      statusDiv.textContent = texto;
+    }
+
+    // Busca os dados e monta a tabela
+    async function carregarDados() {
+      mostrarStatus('Atualizando dados...');
+
+      const { data, error } = await supabaseClient
+        .from(NOME_DA_TABELA)
+        .select('*');
+
+      if (error) {
+        mostrarStatus(`Erro ao buscar dados: ${error.message}`, true);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.replaceChildren();
+        container.hidden = true;
+        mostrarStatus('Nenhum registro encontrado na tabela.');
+        return;
+      }
+
+      mostrarStatus(`Dados atualizados: ${new Date().toLocaleTimeString('pt-BR')}`);
+
+      const table = document.createElement('table');
+      table.className = 'data-table';
+      const thead = document.createElement('thead');
+      const tbody = document.createElement('tbody');
+
+      // Cabeçalhos (chaves do primeiro objeto retornado)
+      const colunas = Object.keys(data[0]);
+      const trHead = document.createElement('tr');
+      colunas.forEach(coluna => {
+        const th = document.createElement('th');
+        th.textContent = coluna;
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+
+      // Linhas de dados
+      data.forEach(linha => {
+        const tr = document.createElement('tr');
+        colunas.forEach(coluna => {
+          const td = document.createElement('td');
+          const valor = linha[coluna];
+          // Se o valor for um objeto/JSON, converte para texto
+          td.textContent = typeof valor === 'object' && valor !== null
+            ? JSON.stringify(valor)
+            : valor;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(thead);
+      table.appendChild(tbody);
+
+      // Troca a tabela antiga pela nova de uma só vez (evita a tela piscar)
+      container.replaceChildren(table);
+      container.hidden = false;
+    }
+
+    // ATUALIZAÇÃO AUTOMÁTICA
+    // Para o tempo real funcionar, habilite a tabela em
+    // Database > Publications > supabase_realtime.
+    let canalAtualizacoes = null;
+    let atualizacaoEmAndamento = false;
+
+    async function atualizarTabela() {
+      // Evita várias consultas simultâneas caso cheguem eventos em sequência
+      if (atualizacaoEmAndamento) return;
+
+      atualizacaoEmAndamento = true;
+      try {
+        await carregarDados();
+      } finally {
+        atualizacaoEmAndamento = false;
+      }
+    }
+
+    function iniciarAtualizacoesEmTempoReal() {
+      canalAtualizacoes = supabaseClient
+        .channel('atualizacoes-oficial-data-simulation')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: NOME_DA_TABELA },
+          (payload) => {
+            console.log('Alteração recebida do Supabase:', payload);
+            atualizarTabela();
+          }
+        )
+        .subscribe((status, error) => {
+          if (status === 'SUBSCRIBED') {
+            console.log('Atualizações em tempo real ativadas.');
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            console.error('Não foi possível ativar o Realtime:', error);
+            mostrarStatus('Não foi possível ativar as atualizações em tempo real. Os dados serão atualizados periodicamente.', true);
+          }
+        });
+    }
+
+    // Busca inicial e, em seguida, escuta INSERT, UPDATE e DELETE
+    atualizarTabela();
+    iniciarAtualizacoesEmTempoReal();
+
+    // Atualização de segurança a cada 60 segundos, caso a conexão em tempo real caia
+    const intervaloAtualizacao = setInterval(atualizarTabela, 60000);
+
+    // Encerra o canal e o intervalo ao sair da página
+    window.addEventListener('beforeunload', () => {
+      clearInterval(intervaloAtualizacao);
+      if (canalAtualizacoes) {
+        supabaseClient.removeChannel(canalAtualizacoes);
+      }
+    });
+  </script>
 </body>
 </html>
