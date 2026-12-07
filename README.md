@@ -1,8 +1,6 @@
 # Agora Digital
 
-<p align="center">
-  <img src="Logotipo1.png" alt="Agora Digital logo" width="420">
-</p>
+
 
 **Agora Digital** is an academic platform designed to increase public participation in the development of Lorena. It allows users to submit criticism and suggestions, view contribution summaries, and track whether reported issues have been resolved.
 
